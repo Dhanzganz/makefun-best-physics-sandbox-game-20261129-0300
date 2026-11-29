@@ -1,0 +1,121 @@
+/* Sandsmith — dark workshop theme. The toolbar is one row of material
+   swatches and tools; the mission panel floats over the playfield's corner. */
+
+* { box-sizing: border-box; margin: 0; padding: 0; }
+
+body {
+  background: #0d1117;
+  color: #e6e9ef;
+  font-family: "Segoe UI", system-ui, -apple-system, sans-serif;
+  overflow: hidden;
+}
+
+#app { width: 1280px; margin: 0 auto; }
+
+#toolbar {
+  height: 56px;
+  display: flex;
+  align-items: center;
+  gap: 14px;
+  padding: 0 10px;
+  background: #161b26;
+  border-bottom: 1px solid #2a3347;
+}
+
+.brand { display: flex; flex-direction: column; line-height: 1.05; padding-right: 6px; }
+.brand strong { font-size: 19px; letter-spacing: 2px; color: #ffd75e; }
+.brand span { font-size: 10px; letter-spacing: 1px; color: #8b94a7; text-transform: uppercase; }
+
+.group { display: flex; gap: 5px; flex-wrap: wrap; }
+
+button {
+  font: inherit;
+  font-size: 12px;
+  color: #e6e9ef;
+  background: #232a3a;
+  border: 1px solid #39415a;
+  border-radius: 6px;
+  padding: 6px 8px;
+  cursor: pointer;
+  display: inline-flex;
+  align-items: center;
+  gap: 5px;
+  white-space: nowrap;
+}
+
+button:hover { background: #2e3750; border-color: #4d5a78; }
+button.active { background: #3a5a8c; border-color: #6ea8ff; color: #fff; }
+
+button kbd {
+  font: inherit;
+  font-size: 10px;
+  color: #9aa5bb;
+  background: #161b26;
+  border: 1px solid #39415a;
+  border-radius: 3px;
+  padding: 0 4px;
+}
+
+.sw { width: 12px; height: 12px; border-radius: 3px; display: inline-block; border: 1px solid rgba(255, 255, 255, 0.35); }
+
+#stage { position: relative; width: 1280px; height: 640px; }
+
+#game { display: block; width: 1280px; height: 640px; cursor: crosshair; }
+
+#missions {
+  position: absolute;
+  top: 12px;
+  right: 12px;
+  width: 238px;
+  background: rgba(13, 17, 23, 0.86);
+  border: 1px solid #2a3347;
+  border-radius: 10px;
+  padding: 10px 12px;
+}
+
+#missions h2 { font-size: 13px; letter-spacing: 1px; margin-bottom: 8px; color: #ffd75e; }
+#missions h2 span { float: right; font-size: 11px; color: #8b94a7; letter-spacing: 0; }
+
+.mission { padding: 7px 0; border-top: 1px solid #232a3a; }
+.mission:first-of-type { border-top: none; }
+.m-name { font-size: 13px; font-weight: 600; }
+.m-name .star { color: #ffd75e; float: right; font-size: 15px; }
+.m-hint { font-size: 11px; color: #9aa5bb; margin: 2px 0 6px; }
+.mission.done .m-name { color: #7ee83a; }
+
+.bar { height: 7px; background: #232a3a; border-radius: 4px; overflow: hidden; margin-bottom: 6px; }
+.bar i { display: block; height: 100%; background: linear-gradient(90deg, #3fae4a, #7ee83a); width: 0%; }
+
+.mission button { font-size: 11px; padding: 3px 8px; }
+
+#toast {
+  position: absolute;
+  top: 14px;
+  left: 50%;
+  transform: translateX(-50%);
+  background: rgba(13, 17, 23, 0.92);
+  border: 1px solid #ffd75e;
+  color: #ffd75e;
+  font-size: 14px;
+  padding: 8px 16px;
+  border-radius: 8px;
+  opacity: 0;
+  transition: opacity 0.25s;
+  pointer-events: none;
+}
+#toast.show { opacity: 1; }
+
+#statusbar {
+  height: 24px;
+  display: flex;
+  align-items: center;
+  gap: 18px;
+  padding: 0 10px;
+  background: #161b26;
+  border-top: 1px solid #2a3347;
+  font-size: 12px;
+  color: #8b94a7;
+}
+
+#paused-badge { color: #ff9a1f; font-weight: 700; letter-spacing: 1px; }
+#hint { margin-left: auto; }

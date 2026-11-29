@@ -1,0 +1,72 @@
+<!doctype html>
+<html lang="en">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width, initial-scale=1">
+<title>Sandsmith — Physics Sandbox</title>
+<link rel="stylesheet" href="style.css">
+</head>
+<body>
+<div id="app">
+  <header id="toolbar">
+    <div class="brand"><strong>SANDSMITH</strong><span>physics sandbox</span></div>
+    <div class="group" id="materials">
+      <button type="button" class="mat" data-mat="sand"><span class="sw" style="background:#e8c15a"></span>Sand <kbd>1</kbd></button>
+      <button type="button" class="mat" data-mat="water"><span class="sw" style="background:#2f7fe0"></span>Water <kbd>2</kbd></button>
+      <button type="button" class="mat" data-mat="oil"><span class="sw" style="background:#4a3421"></span>Oil <kbd>3</kbd></button>
+      <button type="button" class="mat" data-mat="wood"><span class="sw" style="background:#8a5a2b"></span>Wood <kbd>4</kbd></button>
+      <button type="button" class="mat" data-mat="stone"><span class="sw" style="background:#8d8d94"></span>Stone <kbd>5</kbd></button>
+      <button type="button" class="mat" data-mat="metal"><span class="sw" style="background:#b8bcc4"></span>Metal <kbd>6</kbd></button>
+      <button type="button" class="mat" data-mat="powder"><span class="sw" style="background:#3a3a3f"></span>Powder <kbd>7</kbd></button>
+      <button type="button" class="mat" data-mat="acid"><span class="sw" style="background:#7ee83a"></span>Acid <kbd>8</kbd></button>
+      <button type="button" class="mat" data-mat="lava"><span class="sw" style="background:#ff6a00"></span>Lava <kbd>9</kbd></button>
+      <button type="button" class="mat" data-mat="plant"><span class="sw" style="background:#3fae4a"></span>Seed <kbd>0</kbd></button>
+    </div>
+    <div class="group" id="tools">
+      <button type="button" data-tool="eraser">Eraser <kbd>E</kbd></button>
+      <button type="button" data-tool="spark">Spark <kbd>S</kbd></button>
+      <button type="button" data-tool="bomb">Bomb <kbd>B</kbd></button>
+      <button type="button" data-tool="wind-left">Wind ←</button>
+      <button type="button" data-tool="wind-right">Wind →</button>
+      <button type="button" data-tool="quake">Quake <kbd>Q</kbd></button>
+      <button type="button" id="brush-size">Brush 3</button>
+      <button type="button" id="pause-btn">⏸ Pause</button>
+      <button type="button" id="clear-btn">Clear <kbd>C</kbd></button>
+      <button type="button" id="sound-btn">🔊 Sound</button>
+    </div>
+  </header>
+  <div id="stage">
+    <canvas id="game" width="1280" height="640"></canvas>
+    <aside id="missions">
+      <h2>Missions <span id="mission-count">0 / 3 missions</span></h2>
+      <div class="mission" id="mission-tower">
+        <div class="m-name">Burn the Tower <span class="star">☆</span></div>
+        <div class="m-hint">Spark the wooden tower until it is ash.</div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <button type="button" data-setup="tower">Set up</button>
+      </div>
+      <div class="mission" id="mission-cup">
+        <div class="m-name">Fill the Cup <span class="star">☆</span></div>
+        <div class="m-hint">Paint water into the stone cup: 120 drops.</div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <button type="button" data-setup="cup">Set up</button>
+      </div>
+      <div class="mission" id="mission-garden">
+        <div class="m-name">Grow a Garden <span class="star">☆</span></div>
+        <div class="m-hint">Plant seeds, water them: 80 leaves.</div>
+        <div class="bar"><i style="width:0%"></i></div>
+        <button type="button" data-setup="garden">Set up</button>
+      </div>
+    </aside>
+    <div id="toast"></div>
+  </div>
+  <footer id="statusbar">
+    <span id="fps">60 fps</span>
+    <span id="counts"></span>
+    <span id="paused-badge" style="display:none">PAUSED</span>
+    <span id="hint">Drag to paint · right-drag erases · wheel changes brush · Space pauses</span>
+  </footer>
+</div>
+<script type="module" src="./src/main.js"></script>
+</body>
+</html>
